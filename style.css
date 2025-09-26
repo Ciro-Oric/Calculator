@@ -72,3 +72,17 @@ button:hover {
 .operator:hover {
     background-color: #e68900;
 }
+
+.espaco {
+    padding: 10px;
+    display: block;
+}
+
+#display {
+    width: 100%;
+    font-size: 2em;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: right;  /* 🔑 Faz o texto alinhar à direita */
+}

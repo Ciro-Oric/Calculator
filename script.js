@@ -1,57 +1,27 @@
-let currentInput = '';
-let operator = '';
-let firstValue = '';
+let display = document.getElementById("display");
 
-function appendNumber(number) {
-    currentInput += number;
-    updateDisplay();
+// Função para adicionar números ou operadores
+function appendNumber(value) {
+    display.value += value;
 }
 
-function setOperator(op) {
-    if (firstValue === '') {
-        firstValue = currentInput;
-        currentInput = '';
-        operator = op;
-    }
-}
-
+// Função para limpar o display
 function clearDisplay() {
-    currentInput = '';
-    firstValue = '';
-    operator = '';
-    updateDisplay();
+    display.value = "";
 }
 
+// Função para calcular o resultado
 function calculateResult() {
-    if(firstValue !== '' && currentInput !== '') {
-        let result;
-        let num1 = parseFloat(firstValue);
-        let num2 = parseFloat(currentInput);
-        
-        switch (operator) {
-            case '+':
-                result = parseFloat(firstValue) + parseFloat(currentInput);
-                break;
-            case '-':
-                result = parseFloat(firstValue) - parseFloat(currentInput);
-                break;
-            case '*':
-                result = parseFloat(firstValue) * parseFloat(currentInput);
-                break;
-            case '/':
-                result = parseFloat(firstValue) / parseFloat(currentInput);
-                break;
-            default:
-                return;
+    try {
+        let result = eval(display.value);
+
+        // Verifica divisão por zero
+        if (result === Infinity || result === -Infinity) {
+            display.value = "Erro: divisão por 0";
+        } else {
+            display.value = result;
         }
-        currentInput = result.toString();
-        firstValue = '';
-        operator = '';
-        updateDisplay();
+    } catch (error) {
+        display.value = "Erro";
     }
-
-}
-
-function updateDisplay() {
-    document.getElementById('display').value = currentInput || '0';
 }
